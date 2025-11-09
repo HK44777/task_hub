@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #f7f8fc, #e9ecef);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+        }
+        .form-container {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+        .form-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #333333;
+        }
+        .form-label {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #555555;
+        }
+        .btn-dark {
+            background-color: #319B77;
+            border-color: #319B77;
+            font-weight: 600;
+        }
+        .btn-dark:hover {
+            background-color: #319B77;
+            border-color: #319B77;
+        }
+        .btn-outline-dark {
+            font-weight: 600;
+        }
+        .form-control,
+        .form-select {
+            border-radius: 8px;
+        }
+        .form-control:focus {
+            border-color: #319B77;
+            box-shadow: 0 0 0 4px rgba(49, 155, 119, 0.25);
+            outline: none;
+        }
+        .form-select:focus {
+            border-color: #319B77;
+            box-shadow: 0 0 0 4px rgba(49, 155, 119, 0.25);
+            outline: none;
+        }
+        .form-range {
+            width: calc(100% - 50px);
+        }
+        .priority-label {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #333333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <h2 class="form-title">Edit Task</h2>
+        <form action="{{ url_for('edit_task', task_id=task.id) }}" method="POST" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="mb-4 text-start">
+                {{ form.name.label(class="form-label") }}
+                {{ form.name(class="form-control") }}
+            </div>
+            <div class="mb-4 text-start">
+                {{ form.list_name.label(class="form-label") }}
+                <select id="task_list" name="list_name" class="form-select">
+                    {% for lst_id, lst_name in form.list_name.choices %}
+                        <option value="{{ lst_id }}" {% if lst_id == form.list_name.data %}selected{% endif %}>
+                            {{ lst_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-4 text-start">
+                {{ form.deadline_date.label(class="form-label") }}
+                {{ form.deadline_date(class="form-control") }}
+            </div>
+            <div class="mb-4 text-start">
+                {{ form.deadline_time.label(class="form-label") }}
+                {{ form.deadline_time(class="form-control") }}
+            </div>
+                <div class="mb-4 text-start">
+                    {{ form.priority.label(class="form-label") }}
+                    {{ form.priority(class="form-range", id="priority", min=1, max=10, oninput="updatePriorityValue(this)") }}
+                    <div class="priority-label text-center">Priority: <strong id="priority-value">{{ form.priority.data }}</strong></div>
+                </div>
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="{{ url_for('tasks',list_id=' ') }}" class="btn btn-outline-dark" style="flex: 1; margin-right: 10px;">Cancel</a>
+                <button type="submit" class="btn btn-dark" style="flex: 1;">{{ form.submit.label }}</button>
+            </div>
+        </form>
+        
+    </div>
+
+    <script>
+        function updatePriorityValue(slider) {
+            document.getElementById('priority-value').innerText = slider.value;
+        }
+    </script>
+</body>
+</html>
